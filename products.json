@@ -1,0 +1,50 @@
+[
+    {
+        "id": 1,
+        "name": "NISSAN SKYLINE GT-R R34 1/64",
+        "price": 300,
+        "image": "./img/shop_1.png"
+    },
+    {
+        "id": 2,
+        "name": "HONDA NSX 1/64",
+        "price": 300,
+        "image": "./img/shop_2.png"
+    },
+    {
+    "id": 3,
+    "name": "NISSAN SILVIA S15 1/64",
+    "price": 300,
+    "image": "./img/shop_3.png"
+    },
+    {
+    "id": 4,
+    "name": "MAZDA RX7 1/64",
+    "price": 200,
+    "image": "./img/shop_4.png"
+    },
+    {
+    "id": 5,
+    "name": "TOYOTA AE86 1/64",
+    "price": 200,
+    "image": "./img/shop_5.png"
+    },
+    {
+    "id": 6,
+    "name": "LAMBORGHINI CUNTACH 1/64",
+    "price": 200,
+    "image": "./img/shop_6.png"
+    },
+    {
+    "id": 7,
+    "name": "NISSAN Skyline Kenmeri Liberty Walk 1/64",
+    "price": 500,
+    "image": "./img/shop_7.png"
+    },
+    {
+    "id": 8,
+    "name": "GR Supra KUHL 2021 1/64",
+    "price": 400,
+    "image": "./img/shop_8.png"
+    }
+]

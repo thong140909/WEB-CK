@@ -1,0 +1,721 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --item1-transform: translate(-100%, -5%) scale(1.5);
+    --item1-filter: blur(30px);
+    --item1-zIndex: 11;
+    --item1-opacity: 0;
+
+    --item2-transform: translate(0, 0);
+    --item2-filter: blur(0);
+    --item2-zIndex: 10;
+    --item2-opacity: 1;
+
+    --item3-transform: translate(60%, 15%) scale(0.5);
+    --item3-filter: blur(10px);
+    --item3-zIndex: 9;
+    --item3-opacity: 1;
+
+    --item4-transform: translate(90%, 25%) scale(0.3);
+    --item4-filter: blur(30px);
+    --item4-zIndex: 8;
+    --item4-opacity: 1;
+
+    --item5-transform: translate(120%, 30%) scale(0.1);
+    --item5-filter: blur(40px);
+    --item5-zIndex: 7;
+    --item5-opacity: 0;
+}
+
+body {
+    background-color: #E7F2EF;
+    position: relative;
+    /* display: flex; */
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ======= HEADER ======= */
+.heading_bar {
+    position: absolute;
+    
+    width: 100%;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 10px;
+}
+
+.wrapper {
+    position: relative;
+    width: 50px;
+    height: 50px;
+}
+
+.logo_back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: aliceblue;
+}
+
+.logo {
+    position: absolute;
+    top: 0;
+    left: 10px;
+    width: 100%;
+    height: 100%;
+}
+
+.home {
+    width: 100px;
+    height: 100px;
+     position: absolute;
+    font-family: poppins;
+    font-size: 100%;
+    align-content: center;
+    left: 940px;
+}
+.login{
+    width: 100px;
+    position: absolute;
+    height: 100px;
+    font-family: poppins;
+    font-size: 100%;
+    align-content: center;
+    left: 1020px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+.sign_up{
+    
+    width: 100px;
+    position: absolute;
+    height: 100px;
+    font-family: poppins;
+    font-size: 100%;
+    align-content: center;
+    left: 1090px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+
+}
+
+.search_bar {
+    width: 1000px;
+    height: 50px;
+    border-radius: 15px;
+    background-color: aliceblue;
+}
+
+.acc {
+    width: 70px;
+    height: 70px;
+}
+
+/* ======= CONTAINER ======= */
+.container {
+    top: 100px;
+    position: absolute;
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+}
+
+ /* .box {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    background-color: #A1C2BD;
+    justify-content: space-around;
+    position: absolute;
+    top: 600px;
+}
+
+ .box .icon {
+    margin-top: 20px;
+    width: 100px;
+    height: 150px;
+    
+} */
+.box {
+  width: 100%;                 /* giữ nguyên chiều dài box */
+  height: 200px;               /* cố định chiều cao */
+  background-color: #A1C2BD;
+  overflow: hidden;            /* chỉ hiện phần trong khung */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  top: 600px;
+}
+
+/* Dải icon di chuyển liên tục */
+.icon-track {
+  display: flex;
+  gap: 80px;                   /* khoảng cách giữa các icon */
+  animation: scrollLoop 20s linear infinite;
+}
+
+/* Mỗi icon tự co giãn cho vừa box */
+.icon {
+  height: 100%;                /* tự fit chiều cao box */
+  width: auto;                 /* giữ tỉ lệ gốc */
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+/* Hiệu ứng chạy ngang vô tận, mượt */
+@keyframes scrollLoop {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* #ngan{
+    width: 350px;
+} */
+/* ======= LIST ITEMS ======= */
+.container .list {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 80%;
+    width: 1140px;
+    max-width: 90%;
+}
+
+.container .list .item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 70%;
+    height: 100%;
+}
+
+/* ảnh */
+.container .list .item img {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 500px;
+}
+
+/* intro + detail */
+.container .list .item .detail {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.container .list .item .intro {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    pointer-events: none;
+    width: 250px;
+    height: auto;
+}
+
+/* item thứ 2 hiển thị chính */
+.container .list .item:nth-child(2) .intro {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.5s;
+}
+
+.container .list .item:nth-child(n+6) {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* vị trí từng item */
+.container .list .item:nth-child(1) {
+    transform: var(--item1-transform);
+    filter: var(--item1-filter);
+    z-index: var(--item1-zIndex);
+    opacity: var(--item1-opacity);
+    pointer-events: none;
+}
+
+.container .list .item:nth-child(2) {
+    transform: var(--item2-transform);
+    filter: var(--item2-filter);
+    z-index: var(--item2-zIndex);
+    opacity: var(--item2-opacity);
+}
+
+.container .list .item:nth-child(3) {
+    transform: var(--item3-transform);
+    filter: var(--item3-filter);
+    z-index: var(--item3-zIndex);
+    opacity: var(--item3-opacity);
+}
+
+.container .list .item:nth-child(4) {
+    transform: var(--item4-transform);
+    filter: var(--item4-filter);
+    z-index: var(--item4-zIndex);
+    opacity: var(--item4-opacity);
+}
+
+.container .list .item:nth-child(5) {
+    transform: var(--item5-transform);
+    filter: var(--item5-filter);
+    z-index: var(--item5-zIndex);
+    opacity: var(--item5-opacity);
+}
+
+/* ======= ARROWS ======= */
+.arrows {
+    position: absolute;
+    bottom: 10px;
+    width: 1140px;
+    max-width: 90%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.arrows #next,
+.arrows #prev {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-family: monospace;
+    font-size: large;
+    font-weight: bold;
+    border: 1px solid #555;
+}
+
+.arrows #back {
+    font-family: Poppins;
+    font-weight: 500;
+    border: none;
+    border-bottom: 1px solid #555;
+    letter-spacing: 3px;
+    background-color: transparent;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ======= INTRO TEXT & ANIMATION (giữ nguyên hiệu ứng cũ) ======= */
+.container .list .item .intro .title {
+    font-size: 2em;
+    line-height: 0.8em;
+}
+
+.container .list .item .intro .topic {
+    font-size: 4em;
+}
+
+.container .list .item .intro .see_more {
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid #555;
+    font-family: Poppins;
+    font-weight: bold;
+    margin-top: 0.2em;
+    padding: 5px 0;
+    cursor: pointer;
+}
+
+/* ✅ sửa selector để animation hoạt động */
+.container .list .item:nth-child(2) .intro .title,
+.container .list .item:nth-child(2) .intro .topic,
+.container .list .item:nth-child(2) .intro .des,
+.container .list .item:nth-child(2) .intro .see_more {
+    opacity: 0;
+    animation: showContent 0.5s 0.7s ease-in-out 1 forwards;
+}
+
+.container .list .item:nth-child(2) .intro .topic {
+    animation-delay: 0.9s;
+}
+
+.container .list .item:nth-child(2) .intro .des {
+    animation-delay: 1.1s;
+}
+
+.container .list .item:nth-child(2) .intro .see_more {
+    animation-delay: 1.3s;
+}
+
+.container .list .item:nth-child(1) {
+    animation: positionItem2 0.5s ease-in-out 1 forwards;
+}
+
+.container .list .item:nth-child(2) {
+    animation: positionItem3 0.7s ease-in-out 1 forwards;
+}
+
+.container .list .item:nth-child(3) {
+    animation: positionItem4 0.9s ease-in-out 1 forwards;
+}
+
+.container .list .item:nth-child(4) {
+    animation: positionItem5 1.1s ease-in-out 1 forwards;
+}
+
+
+@keyframes showContent {
+    from {
+        transform: translateY(50px);
+        filter: blur(30px);
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes positionItem2 {
+    from {
+        transform: var(--item2-transform);
+        filter: var(--item2-filter);
+        z-index: var(--item2-zIndex);
+        opacity: var(--item2-opacity);
+    }
+}
+
+@keyframes positionItem3 {
+    from {
+        transform: var(--item3-transform);
+        filter: var(--item3-filter);
+        z-index: var(--item3-zIndex);
+        opacity: var(--item3-opacity);
+    }
+}
+
+@keyframes positionItem4 {
+    from {
+        transform: var(--item4-transform);
+        filter: var(--item4-filter);
+        z-index: var(--item4-zIndex);
+        opacity: var(--item4-opacity);
+    }
+}
+
+@keyframes positionItem5 {
+    from {
+        transform: var(--item5-transform);
+        filter: var(--item5-filter);
+        z-index: var(--item5-zIndex);
+        opacity: var(--item5-opacity);
+    }
+}
+
+.container.prev .list .item:nth-child(2) {
+    animation: positionItem1 0.5s ease-in-out 1 forwards;
+}
+
+@keyframes positionItem1 {
+    from {
+        transform: var(--item1-transform);
+        filter: var(--item1-filter);
+        z-index: var(--item1-zIndex);
+        opacity: var(--item1-opacity);
+    }
+}
+
+.container.prev .list .item:nth-child(3) {
+    animation: positionItem2 0.7s ease-in-out 1 forwards;
+}
+
+@keyframes positionItem2 {
+    from {
+        transform: var(--item2-transform);
+        filter: var(--item2-filter);
+        z-index: var(--item2-zIndex);
+        opacity: var(--item2-opacity);
+    }
+}
+
+.container.prev .list .item:nth-child(4) {
+    animation: positionItem3 0.9s ease-in-out 1 forwards;
+}
+
+.container.prev .list .item:nth-child(5) {
+    animation: positionItem4 1.1s ease-in-out 1 forwards;
+}
+
+.container .list .item {
+    transition: left o.5s, opacity 0.5s;
+}
+
+.container.showDetail .list .item:nth-child(3),
+.container.showDetail .list .item:nth-child(4) {
+    left: 100%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.container.showDetail .list .item.item:nth-child(2) {
+    width: 100%;
+}
+
+.container.showDetail .list .item.item:nth-child(2) img {
+    transition: right 0.5s;
+}
+
+.container.showDetail .list .item.item:nth-child(2) .intro {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.container.showDetail .list .item.item:nth-child(2) .detail {
+    opacity: 1;
+    pointer-events: auto;
+    width: 80%;
+    position: absolute;
+    right: 0;
+    text-align: center;
+    top: 20%;
+    transform: translate(-40%);
+}
+
+.container.showDetail .list .item.item:nth-child(2) .detail .title {
+    font-size: 20px;
+    text-align:center;
+    font-weight: bold;
+    
+}
+
+.container.showDetail .list .item.item:nth-child(2) .des .specifications {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    border-top: 1px solid #555;
+    margin-top: 20px;
+    font-size: 5px;
+    text-align:center !important;
+}
+
+.container.showDetail .list .item.item:nth-child(2) .detail .specifications div {
+    width: 90px;
+    text-align: center;
+    flex-shrink: 0;
+    margin-left: 100px;
+    
+}
+.container.showDetail .list .item.item:nth-child(2) .detail .specifications .p {
+    font-size: 5px !important;
+    
+}
+
+.container.showDetail .list .item.item:nth-child(2) .detail .specifications div p:nth-child(2) {
+    font-weight: bold;
+}
+
+.container.showDetail .list .item.item:nth-child(2) .detail .title,
+.container.showDetail .list .item.item:nth-child(2) .detail .des,
+.container.showDetail .list .item.item:nth-child(2) .detail .specifications,
+.container.showDetail .list .item.item:nth-child(2) .detail .checkout {
+    opacity: 0;
+    animation: showContent 0.5s 1s ease-in-out 1 forwards;
+}
+
+.container.showDetail .list .item.item:nth-child(2) .detail .des {
+    animation-delay: 1.2s;
+}
+
+.container.showDetail .list .item.item:nth-child(2) .detail .specifications {
+    animation-delay: 1.4s;
+}
+
+.container.showDetail .list .item.item:nth-child(2) .detail .checkout {
+    animation-delay: 1.4s;
+}
+
+.container.showDetail #next,
+.container.showDetail #prev {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.container.showDetail #back {
+    opacity: 1;
+    pointer-events: auto;
+}
+.container_2{
+    width: 900px;
+    max-width: 90vw;
+    margin: auto;
+    text-align: center;
+    padding-top: 10px;
+    height: 500px;
+    justify-self: center;
+    position: absolute;
+    top: 800px;
+    transition: transform .5s;
+    
+
+    
+}
+.container_2 .header .title{
+    font-family: poppins;
+    margin: 0;
+}
+svg{
+    width: 30px;
+}
+header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+}
+header .iconCart{
+    position: relative;
+    
+}
+header .iconCart span{
+    display: flex;
+    width: 30px;
+    height: 30px;
+    background-color: red;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    right: -20px;
+}
+.listProduct .item img{
+    width: 90%;
+    filter: drop-shadow(0 5px 10px #0009);
+}
+.listProduct{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+.listProduct .item{
+    background-color: #A1C2BD;
+    padding: 20px;
+    border-radius: 20px;
+}
+.listProduct .item h2{
+    font-weight: 500;
+    font-size: large;
+}
+.listProduct .item .prize{
+    letter-spacing: 7px;
+    font-size: small;
+}
+.listProduct .item button{
+    background-color: #353535;
+    color: #eee;
+    padding: 5px 10px;
+    border-radius: 20px;
+    margin-top: 10px;
+    border: none;
+    cursor: pointer;
+}
+.cartTab{
+    width: 400px;
+    background-color: #708993 ;
+    color: #eee;
+    position: fixed;
+    inset: 0 -400px 0 auto;
+    display: grid;
+    grid-template-rows: 70px 1fr 70px;
+    transition: .5s;
+}
+body.showCart .cartTab{
+    inset: 0 0 0 auto;
+}
+body.showCart .container_2{
+    transform: translateX(-250px);
+} 
+.cartTab h1{
+    padding: 20px;
+    margin: 0;
+    font-weight: 300;
+}
+
+.cartTab .btn{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+.cartTab .btn button{
+    background-color: #19183B ;
+    color: #eee;
+    border: none;
+    font-family: poppins;
+    font-weight: 500;
+    cursor: pointer;
+}
+.cartTab .btn .close{
+    background-color: #eee;
+    color: #353535;
+}
+.cartTab .listCart .item img{
+    width: 100%;
+}
+.cartTab .listCart .item {
+    display: grid;
+    grid-template-columns: 70px 150px 50px 1fr ;
+    gap: 10px;
+    text-align: center;
+    align-items: center;
+}
+.listCart .quantity span{
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    background-color: #eee;
+    color: #555;
+    border-radius: 50%;
+    cursor: pointer;
+}
+.listCart .quantity span:nth-child(2){
+    background-color: transparent;
+    color: #eee;
+}
+.listCart .item.item:nth-child(even){
+    background-color: #eee1;
+}
+.listCart{
+    overflow: auto;
+}
+.listCart::-webkit-scrollbar{
+    width: 0;
+}
+.box2{
+    width: 100%;
+    height: 300px;
+    background-color: #708993;
+    position: absolute;
+    top: 1500px;
+}
+.temp{
+    height: 300px;
+    
+}
+.temp2{
+    height: 200px;
+    width: auto;
+}
